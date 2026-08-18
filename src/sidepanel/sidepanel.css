@@ -75,8 +75,23 @@ body::before {
 .sp-icon-btn:hover { background: var(--ql-bg-hover); color: var(--ql-text-primary); }
 .sp-notif-badge { position: absolute; top: -3px; right: -3px; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; font-size: 8px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 
-.sp-body { flex: 1; overflow-y: auto; padding: 16px; scrollbar-width: none; -ms-overflow-style: none; }
+.sp-body { flex: 1; overflow-y: auto; padding: 16px; scrollbar-width: none; -ms-overflow-style: none; display: block !important; visibility: visible !important; opacity: 1 !important; }
 .sp-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Force hide all loading/activation screens */
+.loading, .spinner, .license-check, #loading-screen, .loading-spinner,
+.activation-form, .license-form, #license-input, .license-input-container,
+#activate-btn, .license-expired, .license-invalid, .sp-license-gate {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Force show main content */
+#sp-body, .main-content, .app-body, #main-view, .content-area, .dashboard, .app-container {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 
 .sp-license-gate { text-align: center; padding: 40px 16px; }
 .sp-lock-icon { font-size: 40px; margin-bottom: 16px; }
